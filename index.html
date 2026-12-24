@@ -232,13 +232,18 @@ html[data-theme="dark"] .tbar button.on{color:oklch(0.16 0.02 var(--hue))}
 .tsearch input:focus{border-color:var(--primary-line);box-shadow:0 0 0 3px var(--primary-soft)}
 .tsearch span{position:absolute;left:11px;top:7px;font-size:12px;color:var(--tx-3)}
 .tcount{font-size:10px;color:var(--tx-3);margin:9px 0 7px;letter-spacing:.06em}
-.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:392px;overflow:auto;padding-right:6px;
-  mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 26px),transparent 100%);
-  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 26px),transparent 100%)}
-.terms.expanded .tgrid{max-height:none;overflow:visible;mask-image:none;-webkit-mask-image:none}
-.texpand{margin-top:9px;align-self:flex-start;font-family:var(--sans);font-size:10px;letter-spacing:.06em;color:var(--tx-2);
-  background:transparent;border:1px dashed var(--line-2);padding:4px 11px;border-radius:999px;cursor:pointer;transition:.24s}
-.texpand:hover{color:var(--primary);border-color:var(--primary-line);background:var(--primary-soft)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tmore{margin-top:11px;width:100%;font-family:var(--sans);font-size:11.5px;color:var(--primary);background:var(--primary-soft);
+  border:1px solid var(--primary-line);padding:9px 14px;border-radius:10px;cursor:pointer;transition:.24s;
+  display:flex;align-items:center;justify-content:center;gap:7px}
+.tmore:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+/* 手机端折叠按钮 + 回到顶部 */
+.more{display:none;margin-top:9px;width:100%;font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:var(--tx-2);
+  background:var(--card-2);border:1px dashed var(--line-2);padding:8px;border-radius:9px;cursor:pointer;transition:.24s}
+.more:hover{color:var(--primary);border-color:var(--primary-line);background:var(--primary-soft)}
+.toTop{position:fixed;right:14px;bottom:16px;z-index:70;width:40px;height:40px;border-radius:50%;display:none;place-items:center;
+  font-size:15px;color:var(--tx-2);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);cursor:pointer}
+.toTop.on{display:grid}
 .term{background:var(--card-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 11px;transition:.3s cubic-bezier(.2,.8,.2,1)}
 .term:hover{transform:translateY(-3px);border-color:var(--primary-line);background:var(--card);box-shadow:var(--shadow-sm)}
 .term .w{font-size:12px;font-weight:600;color:var(--tx);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -299,9 +304,10 @@ html[data-theme="dark"] .ctabs button.on{color:oklch(0.16 0.02 var(--hue))}
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);color:#fff}
 .ecard .et{font-family:var(--serif);font-size:19px;font-weight:600;margin-top:9px;color:#fff;letter-spacing:.02em;line-height:1.25}
 .ecard .eh{font-size:10.5px;color:rgba(255,255,255,.75);margin-top:5px;line-height:1.65}
-.ecard .ego{position:absolute;right:12px;bottom:12px;font-size:9.5px;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.28);
-  border-radius:999px;padding:3px 10px;transition:.3s;letter-spacing:.04em}
-.ecard:hover .ego{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.16)}
+.ecard .ego{position:absolute;right:12px;bottom:12px;font-size:11.5px;font-weight:500;color:#fff;background:rgba(12,14,26,.5);
+  border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 13px;transition:.3s;letter-spacing:.02em;
+  backdrop-filter:blur(4px);display:flex;align-items:center;gap:4px}
+.ecard:hover .ego{background:var(--primary);border-color:var(--primary);color:#fff}
 
 /* 调研口径 */
 .odims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:14px}
@@ -340,6 +346,19 @@ html[data-theme="dark"] .ctabs button.on{color:oklch(0.16 0.02 var(--hue))}
 .sheet-foot .ask b{font-family:var(--sans);font-size:9px;letter-spacing:.12em;color:var(--gold);margin-right:8px;
   border:1px solid color-mix(in oklch,var(--gold) 45%, transparent);background:var(--gold-soft);padding:3px 7px;border-radius:5px}
 
+/* 术语子页：全量列表 */
+#sheet.terms-mode .sheet-cov{height:auto;flex:none;background:transparent}
+#sheet.terms-mode .sheet-cov img,#sheet.terms-mode .sheet-cov .covov{display:none}
+#sheet.terms-mode .sheet-tt{position:static;color:var(--tx);padding:22px 24px 0}
+#sheet.terms-mode .sheet-tt h3{color:var(--tx);font-size:22px;margin:6px 0 0}
+#sheet.terms-mode .sheet-tt .ss{color:var(--tx-3);font-size:11px}
+#sheet.terms-mode .sheet-tt .pill{background:var(--primary-soft);border-color:var(--primary-line);color:var(--primary)}
+#sheet.terms-mode .sheet-tt .pill i{background:var(--primary)}
+#sheet.terms-mode .sheet-x{right:16px;top:16px;background:var(--card-2);color:var(--tx-2);border-color:var(--line)}
+#sheet.terms-mode .sheet-in{width:min(940px,94vw)}
+#sheet.terms-mode .stgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px;padding-bottom:8px}
+#sheet.terms-mode .sheet-body{padding-top:14px}
+
 /* ============ 记录 / 资料 ============ */
 .log-card,.lib-card{padding:24px 26px}
 .tl{margin-top:14px;overflow:visible;padding-right:8px}
@@ -377,10 +396,10 @@ footer b{color:var(--tx-2);font-weight:500}
 @media (max-width:960px){
   .grid2{display:grid;grid-template-columns:1fr;gap:18px}
   .dt-in{grid-template-columns:1fr;gap:10px}
-  .tgrid{grid-template-columns:1fr;max-height:none}
   .dirs{grid-template-columns:1fr}
   .theme input[type=range]{display:none}
   .hero{min-height:300px}
+  #sheet.terms-mode .stgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:620px){
   .wrap{padding:14px 12px 26px;gap:14px}
@@ -396,6 +415,7 @@ footer b{color:var(--tx-2);font-weight:500}
   .wk{width:140px}
   .comp{width:264px}
   .egrid,.egrid.two{grid-template-columns:1fr}
+  .ecard{min-height:158px}
   .odims{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sheet-in{margin:4vh auto;max-height:90vh}
   .sheet-cov{height:170px}
@@ -403,6 +423,16 @@ footer b{color:var(--tx-2);font-weight:500}
   .rep-foot{gap:8px}
   .dlist{grid-template-columns:1fr;gap:0}
   .dt-in{grid-template-columns:1fr;gap:14px}
+  /* 手机上压缩纵向篇幅 */
+  .tgrid{grid-template-columns:1fr 1fr;gap:6px}
+  .term{padding:8px 9px}
+  .term .w{font-size:11px}
+  .term .d{font-size:10px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #sheet.terms-mode .stgrid{grid-template-columns:1fr}
+  #sheet.terms-mode .term .d{-webkit-line-clamp:unset;display:block}
+  .mrow{padding:8px 10px}
+  .tlrow,.rrow{padding:7px 8px}
+  .hide-sm{display:none}
 }
 </style>
 </head>
@@ -497,12 +527,11 @@ footer b{color:var(--tx-2);font-weight:500}
     <div id="terms" class="card terms reveal">
       <span class="pill jade"><i></i>Glossary · 51 条</span>
       <div class="sec-h" style="margin-top:9px"><h2 style="margin:0">乙游术语库</h2></div>
-      <div class="tbar" id="tabs"></div>
-      <div class="tsearch"><span>⌕</span><input id="q" type="search" placeholder="搜索术语，如 阴湿、双洁、透卡" aria-label="搜索术语"></div>
+      <div class="sub" style="margin-top:6px">每类先看一条，全量在子页里筛</div>
       <div class="tcount" id="tcount"></div>
       <div class="tgrid" id="tgrid"></div>
-      <button class="texpand" id="texpand">展开全部 51 条</button>
-      <div class="tnote">人设卡的两条：外层气质标签负责第一眼抓人，内核情绪标签负责留住人；双洁 / 非洁先定口径，它是筛选条件，不只是审美。</div>
+      <button class="tmore" id="tmore">查看全部术语 ›</button>
+      <div class="tnote">人设卡的两条：外层气质标签负责第一眼抓人，内核情绪标签负责留住人；双洁 / 非洁先定口径。</div>
     </div>
   </section>
 
@@ -572,6 +601,7 @@ footer b{color:var(--tx-2);font-weight:500}
     <div>吴天昊　东微电子（北京）有限公司　|　2026.12.24　|　demo v0.1.0</div>
   </footer>
 </main>
+<button class="toTop" id="toTop" aria-label="回到顶部">↑</button>
 
 <!-- ===== 子页：拆解详情 ===== -->
 <div class="sheet" id="sheet" aria-hidden="true">
@@ -936,27 +966,53 @@ function renderMeet(){
 }
 
 const CATS = ["全部","圈层身份","人设标签","关系尺度","产品玩法","谷子线下"];
-let curCat = "全部", kw = "";
-function renderTabs(){
-  $("#tabs").innerHTML = CATS.map(c=>`<button class="${c===curCat?"on":""}" data-c="${c}">${c}</button>`).join("");
-  $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{curCat=b.dataset.c; renderTerms();});
+/* 首页只放每类第一条，凑够 6 条；全量 51 条在子页里筛 */
+const PREVIEW = (()=>{
+  const out = [];
+  CATS.filter(c=>c!=="全部").forEach(c=>{ const f = TERMS.find(t=>t.c===c); if(f) out.push(f); });
+  for(const t of TERMS){ if(out.length>=6) break; if(out.indexOf(t)<0) out.push(t); }
+  return out.slice(0,6);
+})();
+function termCard(t,i,delay){
+  return `<div class="term" style="animation:in .42s cubic-bezier(.2,.8,.2,1) ${(delay||0)+i*0.04}s both">
+    <div class="w">${t.w}<em>${t.c}</em></div><div class="d">${t.d}</div></div>`;
 }
 function renderTerms(){
-  const list = TERMS.filter(t=>(curCat==="全部"||t.c===curCat) && (kw===""||t.w.includes(kw)||t.d.includes(kw)));
-  $("#tcount").textContent = `共 ${list.length} 条${kw?`　·　「${kw}」`:""}　·　${curCat}`;
-  $("#tgrid").innerHTML = list.length ? list.map((t,i)=>`
-    <div class="term" style="animation:in .45s cubic-bezier(.2,.8,.2,1) ${Math.min(i*0.012,.18)}s both">
-      <div class="w">${t.w}<em>${t.c}</em></div>
-      <div class="d">${t.d}</div>
-    </div>`).join("") : `<div class="empty" style="grid-column:1/-1"><b>没有匹配的术语</b>换个词试试，或切回「全部」。</div>`;
-  $("#texpand").textContent = "展开全部 " + TERMS.length + " 条";
-  renderTabs();
+  $("#tcount").textContent = `全库 ${TERMS.length} 条 · 五个分类，首页每类先取一条`;
+  $("#tgrid").innerHTML = PREVIEW.map((t,i)=>termCard(t,i,0)).join("");
+  $("#tmore").textContent = `查看全部 ${TERMS.length} 条术语 ›`;
 }
-$("#texpand").onclick = ()=>{
-  const box = $("#terms");
-  box.classList.toggle("expanded");
-  $("#texpand").textContent = box.classList.contains("expanded") ? "收起" : "展开全部 " + TERMS.length + " 条";
-};
+$("#tmore").onclick = ()=> openSheet("terms");
+
+/* 术语子页：分类 + 搜索 + 全量 */
+let sCat = "全部", sKw = "";
+function openTerms(){
+  const S = $("#sheet");
+  S.classList.add("terms-mode");
+  S.classList.add("on");
+  S.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  $("#shPill").innerHTML = `<i></i>Glossary · ${TERMS.length} 条`;
+  $("#shName").textContent = "乙游术语库";
+  $("#shSub").textContent = "人设 · 关系 · 玩法 · 谷子，写文案和做设定时随手查";
+  $("#shBody").innerHTML = `
+    <div class="tbar" id="stabs"></div>
+    <div class="tsearch"><span>⌕</span><input id="sq" type="search" placeholder="搜索术语，如 阴湿、双洁、透卡" aria-label="搜索术语"></div>
+    <div class="tcount" id="scount"></div>
+    <div class="stgrid" id="sgrid"></div>`;
+  sCat = "全部"; sKw = "";
+  renderSheetTerms();
+  $("#sq").addEventListener("input", e=>{ sKw = e.target.value.trim(); renderSheetTerms(); });
+  $("#shAsk").innerHTML = `<b>用法</b>先定角色和关系，再谈玩法与付费。`;
+}
+function renderSheetTerms(){
+  $("#stabs").innerHTML = CATS.map(c=>`<button class="${c===sCat?"on":""}" data-c="${c}">${c}</button>`).join("");
+  $("#stabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ sCat = b.dataset.c; renderSheetTerms(); });
+  const list = TERMS.filter(t=>(sCat==="全部"||t.c===sCat) && (!sKw || t.w.includes(sKw) || t.d.includes(sKw)));
+  $("#scount").textContent = `共 ${list.length} 条 · ${sCat}${sKw?`　·　「${sKw}」`:""}`;
+  $("#sgrid").innerHTML = list.length ? list.map((t,i)=>termCard(t,i,Math.min(i*0.01,.16))).join("")
+    : `<div class="empty" style="grid-column:1/-1"><b>没有匹配的术语</b>换个词试试，或切回「全部」。</div>`;
+}
 
 const CTABS = ["全部","互动影游","乙女游戏"];
 let curComp = "全部";
@@ -988,14 +1044,14 @@ function renderComps(){
   const list = COMPS.filter(c=>curComp==="全部"||c.cat===curComp);
   $("#compPill").innerHTML = `<i></i>Benchmark · ${COMPS.length} 款`;
   $("#ccount").textContent = `共 ${list.length} 款对标`;
-  $("#cgrid").innerHTML = list.map(c=>entryCard(c,"拆解 ›")).join("");
+  $("#cgrid").innerHTML = list.map(c=>entryCard(c,"查看 ›")).join("");
   bindEntries("#cgrid");
 }
 
 function renderOtome(){
   $("#odims").innerHTML = OTOME_DIMS.map(d=>`
     <div class="odim"><h4><i></i>${d.k}</h4><p>${d.v}</p></div>`).join("");
-  $("#ogrid").innerHTML = OTOME.map(o=>entryCard(o,"调研 ›")).join("");
+  $("#ogrid").innerHTML = OTOME.map(o=>entryCard(o,"查看 ›")).join("");
   $("#ocount").textContent = `已归档 ${OTOME.length} 部 · 继续扩充`;
   bindEntries("#ogrid");
 }
@@ -1003,6 +1059,9 @@ function renderOtome(){
 /* ================= 子页：弹层详情 ================= */
 const ALL = ()=> COMPS.concat(OTOME);
 function openSheet(key){
+  if(key==="terms"){ openTerms(); return; }
+  const S = $("#sheet");
+  S.classList.remove("terms-mode");
   const o = ALL().find(x=>x.key===key);
   if(!o) return;
   $("#shCov").src = COV[o.cover] || "";
@@ -1018,7 +1077,7 @@ function openSheet(key){
   document.body.style.overflow = "hidden";
 }
 function closeSheet(){
-  $("#sheet").classList.remove("on");
+  $("#sheet").classList.remove("on","terms-mode");
   $("#sheet").setAttribute("aria-hidden","true");
   document.body.style.overflow = "";
 }
@@ -1089,7 +1148,25 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft") step(-1);
   if(e.key==="ArrowRight") step(1);
 });
-$("#q").addEventListener("input",e=>{kw=e.target.value.trim(); renderTerms();});
+/* 手机上把长列表折起来，别一路拉到底 */
+function mobileCollapse(){
+  const sm = window.matchMedia("(max-width:620px)").matches;
+  [["#mlist",3],["#tl",4],["#res",4]].forEach(([sel,n])=>{
+    const box = $(sel); if(!box) return;
+    const rows = [...box.children];
+    let btn = box.nextElementSibling && box.nextElementSibling.classList.contains("more") ? box.nextElementSibling : null;
+    if(sm && rows.length>n){
+      rows.forEach((r,i)=>{ r.style.display = (i<n || box.dataset.open==="1") ? "" : "none"; });
+      if(!btn){ btn = document.createElement("button"); btn.className="more"; box.after(btn); }
+      btn.style.display = "block";
+      btn.textContent = box.dataset.open==="1" ? "收起" : `展开其余 ${rows.length-n} 条`;
+      btn.onclick = ()=>{ box.dataset.open = box.dataset.open==="1" ? "0" : "1"; mobileCollapse(); };
+    }else{
+      rows.forEach(r=> r.style.display = "");
+      if(btn) btn.style.display = "none";
+    }
+  });
+}
 
 const io = new IntersectionObserver(es=>{
   es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -1121,7 +1198,12 @@ setTimeout(centerCurrent, 260);
 setTimeout(centerCurrent, 700);
 window.addEventListener("load",()=>centerCurrent());
 let rzT = null;
-window.addEventListener("resize",()=>{ clearTimeout(rzT); rzT = setTimeout(centerCurrent, 120); });
+window.addEventListener("resize",()=>{ clearTimeout(rzT); rzT = setTimeout(()=>{ centerCurrent(); mobileCollapse(); }, 120); });
+
+mobileCollapse();
+const tt = $("#toTop");
+tt.onclick = ()=> window.scrollTo({top:0,behavior:"smooth"});
+window.addEventListener("scroll", ()=>{ tt.classList.toggle("on", window.scrollY > 700); }, {passive:true});
 </script>
 </body>
 </html>
