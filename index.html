@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>锦书星河 · 每周工作汇报</title>
+<meta name="description" content="女性向互动剧项目每周工作汇报：周报归档、会议结论、乙游术语库、竞品拆解与资料库。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{
+  --paper:#f8f5ed; --paper-2:#f1ece0; --paper-3:#e8e1d2;
+  --ink:#1b2320; --ink-2:#3d4744; --ink-3:#6c7873;
+  --gold:#b08a4f; --gold-2:#d8bd8a; --jade:#7f9b90; --jade-2:#a8c0b5;
+  --line:rgba(27,35,32,.13); --line-2:rgba(27,35,32,.07);
+  --shadow:0 18px 50px -24px rgba(27,35,32,.35);
+  --serif:"Noto Serif SC","Songti SC",ui-serif,Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(1200px 600px at 50% -10%,#fffdf8 0%,rgba(255,253,248,0) 70%),
+   radial-gradient(700px 500px at 110% 20%,rgba(168,192,181,.18),transparent 60%),
+   radial-gradient(700px 500px at -10% 60%,rgba(216,189,138,.15),transparent 60%);}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+a{color:inherit}
+
+/* ---------- 顶栏 ---------- */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(248,245,237,.82);border-bottom:1px solid var(--line-2)}
+.top .inner{max-width:1180px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:15px;letter-spacing:.08em;color:var(--ink)}
+.seal{width:34px;height:34px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:13px;letter-spacing:.06em;background:rgba(216,189,138,.08)}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-size:13px;color:var(--ink-3);text-decoration:none;padding:7px 12px;border-radius:2px;position:relative;transition:color .3s}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+
+/* ---------- 首屏 ---------- */
+.hero{padding:78px 0 0;position:relative;overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6.4vw,74px);line-height:1.14;letter-spacing:.02em;margin:18px 0 0}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{margin-top:20px;font-size:16px;line-height:1.9;color:var(--ink-2);max-width:640px}
+.hero .meta{margin-top:26px;display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+.hero .meta b{display:block;font-family:var(--serif);color:var(--ink);font-weight:500;font-size:15px;margin-bottom:3px}
+.landscape{position:relative;height:190px;margin-top:44px}
+.landscape svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-fade{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(to bottom,rgba(248,245,237,0),var(--paper))}
+
+/* ---------- 通用区块 ---------- */
+section{padding:74px 0 10px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.sec-title{font-family:var(--serif);font-size:clamp(24px,3.4vw,34px);font-weight:600;letter-spacing:.03em}
+.sec-title span{color:var(--gold);font-size:13px;letter-spacing:.2em;display:block;margin-bottom:8px;font-family:var(--sans)}
+.sec-desc{font-size:13px;color:var(--ink-3);max-width:420px;line-height:1.8;text-align:right}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 周报浏览器 ---------- */
+.ledger{margin-top:28px;display:grid;grid-template-columns:1fr 300px;gap:26px}
+.ledger-left{min-width:0}
+.yearbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.ybtn{font-family:var(--serif);font-size:15px;letter-spacing:.06em;padding:8px 18px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;transition:.3s;position:relative}
+.ybtn:hover{border-color:var(--gold);color:var(--ink)}
+.ybtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.monthbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.mchip{font-size:12px;padding:6px 12px;border:1px solid var(--line);background:rgba(255,255,255,.4);color:var(--ink-3);cursor:pointer;transition:.3s}
+.mchip:hover{border-color:var(--gold-2);color:var(--ink)}
+.mchip.on{border-color:var(--gold);color:var(--gold);background:rgba(216,189,138,.12)}
+.weekbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.wchip{font-size:12px;padding:7px 12px;background:rgba(255,255,255,.5);border:1px solid var(--line);color:var(--ink-3);cursor:pointer;transition:.25s;letter-spacing:.04em}
+.wchip:hover{transform:translateY(-2px);color:var(--ink);border-color:var(--gold-2)}
+.wchip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+.card{position:relative;background:linear-gradient(180deg,#fdfaf3,#f6f1e6);border:1px solid var(--line);box-shadow:var(--shadow);padding:38px 40px 34px;min-height:320px;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold-2),var(--jade-2))}
+.card .watermark{position:absolute;right:26px;top:18px;font-family:var(--serif);font-size:64px;color:rgba(176,138,79,.09);letter-spacing:.06em;pointer-events:none}
+.card-in{animation:cardIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wk-top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.wk-no{font-family:var(--serif);font-size:38px;letter-spacing:.04em;line-height:1}
+.wk-range{font-size:13px;color:var(--ink-3);letter-spacing:.06em}
+.stage{font-size:11px;padding:4px 10px;border:1px solid var(--gold-2);color:var(--gold);letter-spacing:.1em}
+.wk-sum{margin-top:22px;font-family:var(--serif);font-size:19px;line-height:2.05;color:var(--ink);max-width:760px}
+.wk-sum .hl{background:linear-gradient(transparent 62%,rgba(216,189,138,.42) 0);padding:0 2px}
+.points{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap}
+.point{font-size:12px;padding:5px 11px;background:rgba(127,155,144,.1);border:1px solid rgba(127,155,144,.28);color:#4c6259;transition:.3s;cursor:default}
+.point:hover{background:rgba(127,155,144,.2);transform:translateY(-2px)}
+.next{margin-top:26px;padding-top:18px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2);display:flex;gap:12px;align-items:baseline}
+.next i{font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--gold);border:1px solid var(--gold-2);padding:3px 8px;white-space:nowrap}
+.empty{padding:60px 0;text-align:center;color:var(--ink-3);font-size:14px;line-height:2}
+.empty b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink-2);margin-bottom:10px;font-weight:500}
+.navkeys{margin-top:14px;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--ink-3)}
+.arrow{width:34px;height:34px;border:1px solid var(--line);background:rgba(255,255,255,.5);cursor:pointer;display:grid;place-items:center;transition:.3s;color:var(--ink-2)}
+.arrow:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+
+/* 年度概览 */
+.ledger-right{background:rgba(255,255,255,.42);border:1px solid var(--line);padding:24px 22px}
+.ledger-right h3{font-family:var(--serif);font-size:16px;font-weight:500;margin:0 0 4px}
+.ledger-right p{font-size:12px;color:var(--ink-3);margin:0 0 18px;line-height:1.7}
+.grid52{display:grid;grid-template-columns:repeat(13,1fr);gap:5px}
+.cell{aspect-ratio:1;border:1px solid rgba(27,35,32,.16);background:rgba(27,35,32,.05);cursor:pointer;transition:.25s;position:relative}
+.cell:hover{transform:scale(1.12);border-color:var(--gold-2)}
+.cell.filled{background:rgba(127,155,144,.32);border-color:rgba(127,155,144,.45)}
+.cell.now{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,138,79,.18)}
+.legend{margin-top:16px;display:flex;gap:14px;font-size:11px;color:var(--ink-3);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;display:inline-block;background:rgba(27,35,32,.05);border:1px solid var(--line-2)}
+.legend i.f{background:rgba(127,155,144,.35);border-color:rgba(127,155,144,.5)}
+.legend i.n{background:var(--gold);border-color:var(--gold)}
+.sum-mini{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-2);font-size:12px;color:var(--ink-3);line-height:1.9}
+.sum-mini b{font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:500;margin-right:4px}
+
+/* ---------- 会议结论 ---------- */
+.meeting{margin-top:30px;background:linear-gradient(180deg,#fdfaf3,#f4efe3);border:1px solid var(--line);padding:46px 46px 40px;position:relative;box-shadow:var(--shadow)}
+.meeting .tagline{font-size:11px;letter-spacing:.22em;color:var(--gold);margin-bottom:14px}
+.meeting h2{font-family:var(--serif);font-size:34px;font-weight:600;margin:0;letter-spacing:.06em}
+.meeting .h2sub{font-size:14px;color:var(--ink-3);margin-top:8px;letter-spacing:.04em}
+.mini-ink{height:64px;margin:26px 0 10px;position:relative;overflow:hidden}
+.mini-ink svg{width:100%;height:100%}
+.mlist{margin-top:10px}
+.mitem{display:flex;gap:22px;padding:16px 0;border-bottom:1px solid var(--line-2);cursor:default;transition:.35s}
+.mitem:hover{background:rgba(216,189,138,.08);padding-left:10px}
+.mnum{font-family:var(--serif);font-size:20px;color:var(--gold);letter-spacing:.06em;min-width:34px}
+.mbody h4{margin:0 0 6px;font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.04em}
+.mbody p{margin:0;font-size:14px;line-height:1.95;color:var(--ink-2)}
+.terms-quick{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.terms-quick .t{font-size:12px;letter-spacing:.14em;color:var(--gold);display:flex;align-items:center;gap:12px}
+.terms-quick .t::after{content:"";flex:1;height:1px;background:var(--line)}
+.trow{display:flex;gap:18px;margin-top:16px;font-size:13.5px;line-height:1.95;color:var(--ink-2)}
+.trow b{font-family:var(--serif);color:var(--ink);font-weight:600;min-width:62px}
+
+/* ---------- 术语库 ---------- */
+.termbar{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:0}
+.tab{background:none;border:none;padding:10px 14px;font-size:13px;color:var(--ink-3);cursor:pointer;position:relative;transition:.3s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink)}
+.tab.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--gold)}
+.search{position:relative}
+.search input{width:230px;padding:9px 12px 9px 32px;border:1px solid var(--line);background:rgba(255,255,255,.6);font-size:13px;font-family:var(--sans);color:var(--ink);outline:none;transition:.3s}
+.search input:focus{border-color:var(--gold);background:#fff}
+.search::before{content:"⌕";position:absolute;left:11px;top:8px;color:var(--ink-3);font-size:15px}
+.tcount{font-size:11px;color:var(--ink-3);margin:12px 0 4px;letter-spacing:.06em}
+.termgrid{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.term{background:rgba(255,255,255,.55);border:1px solid var(--line-2);padding:16px 18px;transition:.35s cubic-bezier(.2,.8,.2,1);cursor:default;position:relative;overflow:hidden}
+.term::after{content:"";position:absolute;right:-30px;bottom:-30px;width:70px;height:70px;background:radial-gradient(circle,rgba(176,138,79,.16),transparent 70%);opacity:0;transition:.4s}
+.term:hover{transform:translateY(-4px);border-color:var(--gold-2);box-shadow:0 14px 30px -18px rgba(27,35,32,.4)}
+.term:hover::after{opacity:1}
+.term .w{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.term .w em{font-style:normal;font-size:10px;letter-spacing:.12em;color:var(--jade);border:1px solid rgba(127,155,144,.4);padding:2px 6px}
+.term .d{margin-top:8px;font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+.termnote{margin-top:22px;padding:16px 20px;border-left:2px solid var(--gold-2);background:rgba(216,189,138,.1);font-size:12.5px;line-height:1.9;color:var(--ink-2)}
+
+/* ---------- 竞品 ---------- */
+.compgrid{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.comp{background:rgba(255,255,255,.5);border:1px solid var(--line);padding:26px 26px 22px;transition:.4s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.comp:hover{transform:translateY(-5px);border-color:var(--gold-2);box-shadow:0 22px 40px -26px rgba(27,35,32,.45)}
+.comp .type{font-size:10px;letter-spacing:.18em;color:var(--jade)}
+.comp h4{font-family:var(--serif);font-size:21px;margin:10px 0 2px;font-weight:600;letter-spacing:.03em}
+.comp .sub{font-size:12px;color:var(--ink-3);margin-bottom:14px}
+.comp .row{font-size:12.5px;line-height:1.9;color:var(--ink-2);margin-top:10px}
+.comp .row b{color:var(--gold);font-weight:500;letter-spacing:.08em;font-size:11px;display:inline-block;min-width:56px}
+.comp .more{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:0}
+.comp.open .more{max-height:320px;opacity:1}
+.comp .toggle{margin-top:16px;background:none;border:1px solid var(--line);padding:6px 12px;font-size:11;color:var(--ink-3);cursor:pointer;letter-spacing:.1em;transition:.3s;font-size:11px}
+.comp .toggle:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- 时间线 ---------- */
+.timeline{margin-top:32px;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--line)}
+.tl{position:relative;padding:0 0 26px}
+.tl::before{content:"";position:absolute;left:-24px;top:6px;width:9px;height:9px;border:1px solid var(--gold);background:var(--paper);border-radius:50%;transition:.3s}
+.tl:hover::before{background:var(--gold);transform:scale(1.25)}
+.tl .date{font-size:11px;letter-spacing:.14em;color:var(--gold)}
+.tl h4{font-family:var(--serif);font-size:17px;margin:6px 0 6px;font-weight:600}
+.tl p{margin:0;font-size:13px;line-height:1.95;color:var(--ink-2);max-width:720px}
+
+/* ---------- 资料库 ---------- */
+.res{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.rcard{border:1px solid var(--line);background:rgba(255,255,255,.5);padding:18px 20px;transition:.35s;text-decoration:none;display:block}
+.rcard:hover{transform:translateY(-4px);border-color:var(--gold-2);box-shadow:0 16px 32px -22px rgba(27,35,32,.4)}
+.rcard .k{font-size:10px;letter-spacing:.16em;color:var(--jade)}
+.rcard .n{font-family:var(--serif);font-size:15px;margin:8px 0 6px;font-weight:600;line-height:1.5}
+.rcard .m{font-size:11.5px;color:var(--ink-3);line-height:1.7;word-break:break-all}
+.dirtree{margin-top:22px;border:1px solid var(--line);background:rgba(255,255,255,.4);padding:22px 24px}
+.dirtree h5{margin:0 0 14px;font-family:var(--serif);font-size:15px;font-weight:500;letter-spacing:.04em}
+.dirtree ul{margin:0;padding-left:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 22px}
+.dirtree li{font-size:12.5px;color:var(--ink-2);line-height:1.9;display:flex;gap:10px}
+.dirtree li b{color:var(--gold);font-weight:500;font-family:var(--serif)}
+
+footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 0 46px}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);line-height:1.9}
+footer b{font-family:var(--serif);color:var(--ink);font-weight:500}
+
+@media (max-width:900px){
+  .ledger{grid-template-columns:1fr}
+  .ledger-right{order:-1}
+  .grid52{grid-template-columns:repeat(13,1fr)}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .sec-desc{text-align:left}
+  .card{padding:28px 24px}
+  .meeting{padding:30px 24px}
+  .wk-sum{font-size:17px;line-height:1.95}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .nav{display:none}
+  .hero{padding-top:52px}
+  .trow{flex-direction:column;gap:6px}
+  .search input{width:100%}
+  .termgrid,.compgrid,.res{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="inner">
+    <div class="brand"><div class="seal">锦书</div><span>星河 · 每周汇报</span></div>
+    <nav class="nav">
+      <a href="#report" class="on">周报</a>
+      <a href="#meeting">会议结论</a>
+      <a href="#terms">术语库</a>
+      <a href="#comp">竞品</a>
+      <a href="#log">项目记录</a>
+      <a href="#library">资料库</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Weekly Report · 2026</div>
+    <h1>每周工作汇报<br><em>互动剧 × 乙游</em></h1>
+    <p class="sub">女性向互动剧项目的周度归档：按年、按月、按周查到每一次汇报，配合会议结论、乙游术语与竞品拆解，作为对外同步与内部对齐的同一份底稿。</p>
+    <div class="meta">
+      <div><b>吴天昊</b>东微电子（北京）有限公司</div>
+      <div><b>项目</b>锦书星河 · 女性向互动剧</div>
+      <div><b>汇报周期</b>2026 年第 51 周起</div>
+      <div><b>更新</b>2026.12.24</div>
+    </div>
+    <div class="landscape">
+      <svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb7ae" stop-opacity=".55"/><stop offset="1" stop-color="#9fb7ae" stop-opacity=".05"/></linearGradient>
+          <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9b90" stop-opacity=".65"/><stop offset="1" stop-color="#7f9b90" stop-opacity=".06"/></linearGradient>
+          <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d756d" stop-opacity=".5"/><stop offset="1" stop-color="#5d756d" stop-opacity=".04"/></linearGradient>
+        </defs>
+        <path d="M0 138 Q 70 92 140 120 T 300 100 T 460 128 T 620 104 T 780 132 T 940 108 T 1100 130 T 1200 112 L1200 190 L0 190 Z" fill="url(#m1)"/>
+        <path d="M0 162 Q 90 130 180 152 T 380 132 T 560 158 T 740 136 T 920 160 T 1100 140 L1200 156 L1200 190 L0 190 Z" fill="url(#m2)"/>
+        <path d="M0 178 Q 120 164 240 176 T 480 166 T 720 178 T 960 168 T 1200 176 L1200 190 L0 190 Z" fill="url(#m3)"/>
+        <path d="M0 176 C 300 166, 460 184, 640 172 C 820 160, 980 182, 1200 170" stroke="#b08a4f" stroke-opacity=".5" stroke-width="1" fill="none"/>
+        <rect x="0" y="186" width="1200" height="4" fill="#f8f5ed" opacity=".9"/>
+      </svg>
+      <div class="hero-fade"></div>
+    </div>
+  </header>
+
+  <!-- ===== 周报 ===== -->
+  <section id="report">
+    <div class="sec-head reveal">
+      <div class="sec-title"><span>01 · WEEKLY</span>周报归档</div>
+      <div class="sec-desc">按年份、月份定位到具体一周，点开即读。每周结论控制在一百字以内，只写已经发生的事。</div>
+    </div>
+
+    <div class="ledger reveal">
+      <div class="ledger-left">
+        <div class="yearbar" id="yearbar"></div>
+        <div class="monthbar" id="monthbar"></div>
+        <div class="weekbar" id="weekbar"></div>
+        <div class="card" id="weekcard"></div>
+        <div class="navkeys">
+          <button class="arrow" id="prev" aria-label="上一周">←</button>
+          <button class="arrow" id="next" aria-label="下一周">→</button>
+          <span>← / → 切换周次</span>
+        </div>
+      </div>
+      <aside class="ledger-right">
+        <h3>年度概览</h3>
+        <p>一格里一周，颜色是归档状态。点格子跳转。</p>
+        <div class="grid52" id="grid52"></div>
+        <div class="legend">
+          <span><i class="f"></i>已归档</span><span><i></i>暂无</span><span><i class="n"></i>当前</span>
+        </div>
+        <div class="sum-mini" id="summini"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== 会议结论 ===== -->
+  <section id="meeting">
+    <div class="sec-head reveal">
+      <div class="sec-title"><span>02 · DECISION</span>会议结论</div>
+      <div class="sec-desc">2026.12.22 项目会：互动剧 × 乙游的方向、线路与分工。</div>
+    </div>
+    <div class="meeting reveal">
+      <div class="tagline">INTERNAL MEETING MINUTES</div>
+      <h2>会议结论</h2>
+      <div class="h2sub">互动剧 × 乙游：方向、线路与分工</div>
+      <div class="mini-ink">
+        <svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 42 Q 80 22 160 38 T 320 24 T 480 44 T 640 28 T 800 46 T 960 30 L1000 38 L1000 64 L0 64 Z" fill="#7f9b90" fill-opacity=".14"/>
+          <path d="M0 54 Q 110 44 220 54 T 440 44 T 660 56 T 880 46 L1000 52 L1000 64 L0 64 Z" fill="#5d756d" fill-opacity=".16"/>
+          <path d="M0 58 Q 250 50 500 60 T 800 50 L1000 56" stroke="#b08a4f" stroke-opacity=".45" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+      <div class="mlist">
+        <div class="mitem"><div class="mnum">01</div><div class="mbody"><h4>方向</h4><p>对标《恋与深空》等头部乙游，做「互动剧＋乙游」的玩法融合；吴天昊继续深挖约会玩法，把这块研究透。</p></div></div>
+        <div class="mitem"><div class="mnum">02</div><div class="mbody"><h4>线路</h4><p>分支线路图先用可配置版本顶住开发，后续换成《盛世天下》式细节化固定线路及配套表现效果。</p></div></div>
+        <div class="mitem"><div class="mnum">03</div><div class="mbody"><h4>市场</h4><p>国内还是海外本次未定，留待再议；暂定先做 Steam，之后再评估手游移植。</p></div></div>
+        <div class="mitem"><div class="mnum">04</div><div class="mbody"><h4>玩法</h4><p>家装换装需验证可行性与可扩展性，可叠加社交、排行榜等轻量设计；透卡、家具收集与林工对接，纳入 Voona 平台开发。</p></div></div>
+        <div class="mitem"><div class="mnum">05</div><div class="mbody"><h4>定位</h4><p>吴天昊主导，跟踪剧情、题材、人设在市场上的表现，挖掘热点、持续调研调整。</p></div></div>
+        <div class="mitem"><div class="mnum">06</div><div class="mbody"><h4>技术</h4><p>张总评估「虚幻＋AI」做 3D 建模的难度与成本，先行小范围尝试。</p></div></div>
+      </div>
+      <div class="terms-quick">
+        <div class="t">术语速览</div>
+        <div class="trow"><b>透卡</b><span>PVC 或亚克力材质的透明卡片周边，印角色立绘、卡面可透；价格低、好携带、宜叠收，是乙游谷子里很能卖的一类，《恋与深空》天猫店的畅销款里就有 12 元的明信片透卡。</span></div>
+        <div class="trow"><b>xx 塑</b><span>从饭圈「泥塑 / 逆苏」泛化而来，把角色或人物对应成某种形象——动物（狼塑、猫塑、狗塑）、种族（吸血鬼塑），甚至物件。本质是把人设浓缩成一个标签，圈子里好传播、好二创。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 术语库 ===== -->
+  <section id="terms">
+    <div class="sec-head reveal">
+      <div class="sec-title"><span>03 · GLOSSARY</span>乙游术语库</div>
+      <div class="sec-desc">五十余条圈层用语，按身份、人设、关系、玩法、谷子五层归档，可直接抄进人设卡与宣发文案。</div>
+    </div>
+    <div class="reveal">
+      <div class="termbar">
+        <div class="tabs" id="tabs"></div>
+        <div class="search"><input id="q" type="search" placeholder="搜索术语，如 阴湿、双洁、透卡" aria-label="搜索术语"></div>
+      </div>
+      <div class="tcount" id="tcount"></div>
+      <div class="termgrid" id="termgrid"></div>
+      <div class="termnote">给人设卡的两条：外层气质标签负责第一眼抓人，内核情绪标签负责留住人；双洁 / 非洁要先定口径，它不只是审美，是筛选条件。</div>
+    </div>
+  </section>
+
+  <!-- ===== 竞品 ===== -->
+  <section id="comp">
+    <div class="sec-head reveal">
+      <div class="sec-title"><span>04 · BENCHMARK</span>竞品拆解</div>
+      <div class="sec-desc">从「卖选择、卖推理、卖陪伴」三类归并，逐家写清优势、它逼玩家回答的问题和我方取法。</div>
+    </div>
+    <div class="compgrid" id="compgrid"></div>
+  </section>
+
+  <!-- ===== 项目记录 ===== -->
+  <section id="log">
+    <div class="sec-head reveal">
+      <div class="sec-title"><span>05 · LOG</span>AI 与项目记录</div>
+      <div class="sec-desc">工具链、制作要点与关键节点，按时间顺序留痕。</div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- ===== 资料库 ===== -->
+  <section id="library">
+    <div class="sec-head reveal">
+      <div class="sec-title"><span>06 · LIBRARY</span>资料库</div>
+      <div class="sec-desc">竞品实拍、学习视频与资料盘结构，取用时按目录走。</div>
+    </div>
+    <div class="res" id="res"></div>
+    <div class="dirtree reveal">
+      <h5>研究资料盘 · 目录结构</h5>
+      <ul>
+        <li><b>01</b>研究脑图（16 册、85 页）</li>
+        <li><b>02</b>剧情与设计</li>
+        <li><b>03</b>AI 制作与试制</li>
+        <li><b>04</b>竞品与对标（2,170 个文件）</li>
+        <li><b>05</b>界面与美术（自家项目 140 个文件）</li>
+        <li><b>06</b>文档与说明</li>
+        <li><b>07</b>锦书星河（demo 与体验报告）</li>
+        <li><b>_</b>工具与报告归档</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="in">
+      <div><b>锦书星河</b> · 女性向互动剧项目<br>周报由项目组维护，内容以已归档记录为准。</div>
+      <div>汇报人：吴天昊　|　东微电子（北京）有限公司<br>最近更新：2026.12.24</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ============ 周报数据 ============ */
+const YEARS = ["2025","2026","2027"];
+const WEEKS = [
+  {year:"2026",no:51,start:"2026-12-14",end:"2026-12-20",stage:"入职 · 打底",
+   summary:"入职首周：完成材料提交与办公规范、安全保密系列培训；体验 Voona 并提交问题清单；用 XMind 搭起互动剧研发脑图初稿，拆《盛世天下》媚娘篇、女帝篇与《琅琊榜》的选择、分支与伏笔。",
+   points:["入职材料与培训 6 项","Voona 体验反馈","脑图初稿 6 大板块","竞品首轮拆解","资料盘摸底"],
+   next:"把拆解结论落成立项材料，同时把资料盘理出可用结构。"},
+  {year:"2026",no:52,start:"2026-12-21",end:"2026-12-27",stage:"立项 · 定方向",
+   summary:"立项评审 PPT 由 19 页重排到 17 页，竞品形态与发行路径前置；demo《锦书星河》跑通序章至第一章；资料盘竞品归并、16 册脑图重做为 85 页；项目会定「互动剧＋乙游」方向，线路先用可配置版过渡。",
+   points:["PPT 17 页","demo 跑通序章","竞品 2,170 文件归并","脑图 85 页 / 3,966 节点","项目会定方向","术语卡与竞品补拆"],
+   next:"按会议口径补约会玩法研究，把章节与分支线路设计落成文档。"}
+];
+const TODAY = {year:"2026",no:52};
+const ARCHIVE_START = "2026-12-14";
+
+/* ============ 周报渲染 ============ */
+const $ = (s)=>document.querySelector(s);
+let curYear = "2026", curMonth = "all", curIdx = null;
+
+const weeksOfYear = (y)=>WEEKS.filter(w=>w.year===y).sort((a,b)=>a.no-b.no);
+const monthsOfYear = (y)=>[...new Set(weeksOfYear(y).map(w=>+w.start.slice(5,7)))];
+
+function fmtRange(w){
+  const s=w.start.slice(5).replace("-","."), e=w.end.slice(5).replace("-",".");
+  return `${w.start.slice(0,4)}.${s} — ${e}`;
+}
+
+function renderYearBar(){
+  $("#yearbar").innerHTML = YEARS.map(y=>`<button class="ybtn ${y===curYear?'on':''}" data-y="${y}">${y} 年</button>`).join("");
+  $("#yearbar").querySelectorAll(".ybtn").forEach(b=>b.onclick=()=>{
+    curYear=b.dataset.y; curMonth="all"; curIdx=null; renderAll();
+  });
+}
+function renderMonthBar(){
+  const ms = monthsOfYear(curYear);
+  const html = [`<button class="mchip ${curMonth==='all'?'on':''}" data-m="all">全年</button>`]
+    .concat(ms.map(m=>`<button class="mchip ${curMonth==m?'on':''}" data-m="${m}">${m} 月</button>`));
+  $("#monthbar").innerHTML = html.join("");
+  $("#monthbar").querySelectorAll(".mchip").forEach(b=>b.onclick=()=>{
+    curMonth = b.dataset.m==="all"?"all":+b.dataset.m; curIdx=null; renderAll();
+  });
+}
+function visibleWeeks(){
+  let ws = weeksOfYear(curYear);
+  if(curMonth!=="all") ws = ws.filter(w=>+w.start.slice(5,7)===curMonth);
+  return ws;
+}
+function renderWeekBar(){
+  const ws = visibleWeeks();
+  $("#weekbar").innerHTML = ws.length
+    ? ws.map(w=>`<button class="wchip ${w===curIdx?'on':''}" data-no="${w.no}">W${w.no}　${w.start.slice(5).replace("-",".")}</button>`).join("")
+    : `<span style="font-size:12px;color:var(--ink-3)">该月暂无归档</span>`;
+  $("#weekbar").querySelectorAll(".wchip").forEach(b=>b.onclick=()=>{
+    curIdx = ws.find(w=>String(w.no)===b.dataset.no); renderWeek();
+  });
+}
+function renderWeek(){
+  const ws = visibleWeeks();
+  const card = $("#weekcard");
+  if(!curIdx && ws.length) curIdx = ws[ws.length-1];
+  if(!curIdx){
+    card.innerHTML = `<div class="empty"><b>这一年还没有记录</b>周报从 ${ARCHIVE_START.replace(/-/g,".")} 开始留档。<br>选中左侧月份可以看到已归档的周次。</div>`;
+    return;
+  }
+  const w = curIdx;
+  card.innerHTML = `<div class="card-in">
+    <div class="watermark">W${w.no}</div>
+    <div class="wk-top">
+      <div class="wk-no">W${w.no}</div>
+      <div class="wk-range">${fmtRange(w)}</div>
+      <div class="stage">${w.stage}</div>
+    </div>
+    <div class="wk-sum">${w.summary}</div>
+    <div class="points">${w.points.map(p=>`<span class="point">${p}</span>`).join("")}</div>
+    <div class="next"><i>下周</i><span>${w.next}</span></div>
+  </div>`;
+  renderWeekBar();
+}
+function renderGrid(){
+  const ws = weeksOfYear(curYear);
+  const grid = $("#grid52");
+  let html="";
+  for(let i=1;i<=52;i++){
+    const w = ws.find(x=>x.no===i);
+    const cls = ["cell", w?"filled":"", (curYear===TODAY.year&&i===TODAY.no)?"now":""].join(" ");
+    html += `<div class="${cls}" data-no="${w?i:''}" title="W${i}${w?"　"+w.stage:"　暂无"}"></div>`;
+  }
+  grid.innerHTML = html;
+  grid.querySelectorAll(".cell").forEach(c=>c.onclick=()=>{
+    const no = +c.dataset.no; if(!no) return;
+    const w = weeksOfYear(curYear).find(x=>x.no===no);
+    if(!w) return;
+    curMonth = +w.start.slice(5,7); curIdx = w; renderAll();
+    document.getElementById("report").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  const filled = ws.length;
+  $("#summini").innerHTML = `<b>${filled}</b> 周已归档<br>覆盖 ${ws.length?fmtRange(ws[0]).split(" — ")[0]:"—"} 起`;
+}
+function renderAll(){ renderYearBar(); renderMonthBar(); renderWeekBar(); renderWeek(); renderGrid(); }
+
+/* ============ 术语 ============ */
+const TERMS = [
+ {c:"圈层身份",w:"乙女向",d:"女主为玩家本位、以攻略男性角色为核心的恋爱向作品；比“女性向”窄，女性向还含 BL、换装、养成。"},
+ {c:"圈层身份",w:"梦女",d:"把“我”代入、跟角色谈恋爱的玩家；相应内容叫“梦向”。乙游的核心付费人群，最吃“被专属对待”。"},
+ {c:"圈层身份",w:"代餐",d:"拿某个角色或真人来替代自己想要的那种情感；“这个角色太代餐了”是最高级的夸。"},
+ {c:"圈层身份",w:"推 / 单推 / 多推",d:"只爱一个 / 同时爱几个；单推的付费与护主强度最高。"},
+ {c:"圈层身份",w:"同担",d:"喜欢同一个角色的同好，既互助也比较资源。"},
+ {c:"圈层身份",w:"产粮 / 吃粮",d:"写文、画图、剪视频 / 看这些内容；二创活跃度直接决定 IP 的寿命。"},
+ {c:"圈层身份",w:"避雷 / 排雷",d:"提前标注雷点，如 NTR、骨科、非洁；现在的读者先看“排雷”再决定看不看，对上线文案很关键。"},
+ {c:"圈层身份",w:"泥塑 / 塑",d:"把角色对应成某种形象（狼塑、猫塑、吸血鬼塑、阴湿塑），本质是人设标签化。"},
+ {c:"人设标签",w:"禁欲系",d:"外表清冷克制、不为女色所动，魅力全在“破功”那一刻的反差；不等于面瘫。"},
+ {c:"人设标签",w:"禁欲霸总",d:"权力与财富拉满、情绪极度克制；爽点从强取豪夺换成“他只为你失控”。"},
+ {c:"人设标签",w:"霸总 1.0 / 2.0",d:"1.0：权势碾压、替你做决定；2.0：儒雅克制、外冷内热、只对一人低头。"},
+ {c:"人设标签",w:"阴湿（男鬼）",d:"不见光、不摊牌，在暗处盯着你、缠着你；自卑打底，是关系里的下位者。与病娇的区别在“隐性”。"},
+ {c:"人设标签",w:"病娇",d:"显性偏执，有攻击性与占有欲，会采取囚禁、监视这类行为。"},
+ {c:"人设标签",w:"疯批 / 白切黑",d:"行为极端不计后果 / 表面无害、内里算计。"},
+ {c:"人设标签",w:"斯文败类",d:"外表儒雅、内里危险，越体面越可怕。"},
+ {c:"人设标签",w:"西装暴徒",d:"西装革履＋野性力量的反差，强调视觉张力。"},
+ {c:"人设标签",w:"忠犬 / 小狼狗 / 小奶狗",d:"忠诚黏人 / 野性护主 / 温顺依赖。"},
+ {c:"人设标签",w:"年上 / 年下",d:"男主比女主年长 / 年幼；年下常有“弟弟反攻”的爽点。"},
+ {c:"人设标签",w:"白月光 / 朱砂痣 / 替身",d:"求不得的初恋 / 得到过又失去 / 被当作替代品。"},
+ {c:"人设标签",w:"高岭之花",d:"高不可攀、难以接近，通常要配“为我走下神坛”。"},
+ {c:"人设标签",w:"骨科",d:"亲缘关系内的禁忌恋爱（引申自“骨肉”），圈内属强雷点，需明确排雷。"},
+ {c:"人设标签",w:"双强 / 美强惨",d:"双方都强 / 又美又强但身世惨。"},
+ {c:"关系尺度",w:"双洁",d:"恋爱双方在身心与情感经历上都“干净”，严格版要求“三初”（初恋、初吻、初夜）；衍生“洁党”。"},
+ {c:"关系尺度",w:"非洁 / 洁党",d:"主角有过往情感或性经历 / 只接受双洁的读者群体；已是硬性筛选条件，直接影响口碑。"},
+ {c:"关系尺度",w:"1v1 / 后宫 / 多线",d:"一对一 / 一女主多男主 / 多结局多线路。"},
+ {c:"关系尺度",w:"强制爱",d:"以强迫、囚禁等方式推进关系，高风险标签。"},
+ {c:"关系尺度",w:"追妻火葬场",d:"男主前期作死，后期疯狂挽回。"},
+ {c:"关系尺度",w:"破镜重圆",d:"分开后重逢复合。"},
+ {c:"关系尺度",w:"双向暗恋 / 单箭头",d:"互相暗恋不说 / 只有一方动心。"},
+ {c:"关系尺度",w:"甜宠 / 虐恋 / 刀子",d:"全程发糖 / 反复折磨 / 专门发虐。"},
+ {c:"关系尺度",w:"HE / BE / TE",d:"好结局 / 坏结局 / 真结局，乙游常用结局分类。"},
+ {c:"关系尺度",w:"ABO",d:"以信息素、标记为核心的架空性别设定，女性向同人起源，现常见于原创。"},
+ {c:"产品玩法",w:"可攻略角色",d:"玩家能发展恋爱线的男主，通常 4–6 位覆盖不同人设。"},
+ {c:"产品玩法",w:"共通线 / 个人线",d:"全体共享的主线 / 进入某角色专属的恋爱线。"},
+ {c:"产品玩法",w:"好感度 / 羁绊",d:"量化关系进展的数值 / 其表现形式（等级、称谓、语音解锁）。"},
+ {c:"产品玩法",w:"事件卡 / 约会",d:"触发剧情的卡片 / 一次性或可重复的约会内容，是付费与留存主力。"},
+ {c:"产品玩法",w:"CG / 立绘 / 差分",d:"剧情插图 / 角色静态形象 / 同一立绘的表情与服装变化。"},
+ {c:"产品玩法",w:"抽卡 / 池子 / 保底 / 复刻",d:"抽取机制 / 卡池 / 最低保障 / 旧内容返场。"},
+ {c:"产品玩法",w:"剧情分支 / 结局分支",d:"选择影响走向 / 不同结局，互动剧的核心结构。"},
+ {c:"产品玩法",w:"语音 / 全语音",d:"角色配音覆盖度，是乙游的基本门槛。"},
+ {c:"谷子线下",w:"谷子",d:"goods，周边统称；吃谷即买周边。"},
+ {c:"谷子线下",w:"吧唧",d:"徽章，最基础也最好卖的一类周边。"},
+ {c:"谷子线下",w:"透卡",d:"透明卡，印角色立绘、卡面可透，便宜轻便宜叠收。"},
+ {c:"谷子线下",w:"立牌",d:"亚克力立牌的统称，摆阵主力。"},
+ {c:"谷子线下",w:"色纸",d:"签名色纸，常作签售与抽赏奖品。"},
+ {c:"谷子线下",w:"镭射票",d:"镭射工艺票根式周边，视觉冲击强。"},
+ {c:"谷子线下",w:"痛包",d:"挂满周边的包，用于公开“带角出门”。"},
+ {c:"谷子线下",w:"摆阵",d:"把收藏铺开拍照展示。"},
+ {c:"谷子线下",w:"推活",d:"为角色应援的线下活动。"},
+ {c:"谷子线下",w:"无料",d:"免费发放的同人周边。"},
+ {c:"谷子线下",w:"抽赏",d:"抽奖式周边，玩法接近盲盒。"}
+];
+const CATS = ["全部","圈层身份","人设标签","关系尺度","产品玩法","谷子线下"];
+let curCat = "全部", kw = "";
+
+function renderTabs(){
+  $("#tabs").innerHTML = CATS.map(c=>`<button class="tab ${c===curCat?'on':''}" data-c="${c}">${c}</button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{curCat=b.dataset.c; renderTerms();});
+}
+function renderTerms(){
+  const list = TERMS.filter(t=>(curCat==="全部"||t.c===curCat) &&
+    (kw==="" || t.w.includes(kw) || t.d.includes(kw)));
+  $("#tcount").textContent = `共 ${list.length} 条${kw?`　·　关键词「${kw}」`:""}`;
+  $("#termgrid").innerHTML = list.length ? list.map((t,i)=>`
+    <div class="term" style="animation:cardIn .5s cubic-bezier(.2,.8,.2,1) ${Math.min(i*0.02,.3)}s both">
+      <div class="w">${t.w}<em>${t.c}</em></div>
+      <div class="d">${t.d}</div>
+    </div>`).join("") : `<div class="empty" style="grid-column:1/-1"><b>没有匹配的术语</b>换个词试试，或者切回“全部”。</div>`;
+  renderTabs();
+}
+
+/* ============ 竞品 ============ */
+const COMPS = [
+ {type:"BRANCH",name:"《盛世天下》媚娘篇 / 女帝篇",sub:"分支与回溯 · 国产互动剧",
+  adv:"分支真的改走向，回溯机制让“重来”成为玩法而不是读档；单周目信息量大。",
+  ask:"玩家要回答：这一步我敢不敢把关系压上去？",
+  take:"固定线路 + 细节打磨，是本次会议定的最终形态；可配置线路只作过渡。",
+  more:"拆解重点在剧情结构、角色塑造、分支选择、隐藏条件与剧情回溯；选择密度要在各章之间均衡，判定环节要有可操作的动作，不能只靠点击推进。"},
+ {type:"SCHEME",name:"《琅琊榜》",sub:"权谋与伏笔 · 影视对标",
+  adv:"人物关系网与伏笔密度撑起长线追看，反转靠铺垫不靠巧合。",
+  ask:"玩家要回答：这个人我该信到几分？",
+  take:"把人物关系网和伏笔表做成可查的设计资产，分支写作时先查伏笔状态。",
+  more:"人物关系、权谋博弈、伏笔设计三块是主要借鉴点；互动剧的分支要能改变人物处境，而不只是替换一句文案。"},
+ {type:"COMPANY",name:"《恋与深空》",sub:"陪伴与约会 · 头部乙游",
+  adv:"3D 角色与约会玩法把“陪伴感”做到位，周边（含透卡）是成熟的变现链。",
+  ask:"玩家要回答：今天我想和谁待一会儿？",
+  take:"约会玩法继续深挖；透卡、家具收集、家装换装并入 Voona 做轻量玩法验证。",
+  more:"会议定的对标对象：互动剧＋乙游的玩法融合。技术侧由张总评估「虚幻＋AI」做 3D 建模的难度与成本。"},
+ {type:"DARK",name:"《黄昏中魔女如是说》",sub:"轮回与举证 · dark otome",
+  adv:"把“回档”写成世界观规则、线路锁定成单线累积、把选择换成限时调查加举证审判。",
+  ask:"玩家要回答：这一庭，我要把罪推给谁？",
+  take:"审判 / 举证可做成互动剧的玩法模块，比换装更贴剧情、比纯分支更有操作感。",
+  more:"可抄：回档作为规则、分支是同一段人生的累积、女主自己扛事。<br>别抄：真相线塞设定导致恋爱量不足、前两条线甜度失衡、移植版技术债（错字、崩溃、缺自动存档）。黑暗题材还要配明确的内容边界说明。"},
+ {type:"MATERIAL",name:"《蝶之毒华之锁》",sub:"黑暗题材 · 仅作素材",
+  adv:"同人二创活跃，黑暗向设定在圈内辨识度高。",
+  ask:"玩家要回答：这段关系越界了吗？",
+  take:"目前只做素材归档与观感记录，未进入结构拆解。",
+  more:"已归档：B 站安利赏视频（1080P）与小红书 AI 二创图 6 张，作为美术与氛围参考。"}
+];
+function renderComps(){
+  $("#compgrid").innerHTML = COMPS.map((c,i)=>`
+    <div class="comp reveal" style="transition-delay:${i*60}ms">
+      <div class="type">${c.type}</div>
+      <h4>${c.name}</h4>
+      <div class="sub">${c.sub}</div>
+      <div class="row"><b>优势</b>${c.adv}</div>
+      <div class="row"><b>一问</b>${c.ask}</div>
+      <div class="row"><b>取法</b>${c.take}</div>
+      <div class="more"><div class="row"><b>拆解</b>${c.more}</div></div>
+      <button class="toggle">展开拆解</button>
+    </div>`).join("");
+  $("#compgrid").querySelectorAll(".comp").forEach(el=>{
+    const btn = el.querySelector(".toggle");
+    btn.onclick = ()=>{el.classList.toggle("open"); btn.textContent = el.classList.contains("open")?"收起":"展开拆解";};
+  });
+  observeReveal();
+}
+
+/* ============ 时间线 ============ */
+const LOG = [
+ {d:"2026.12.16",t:"Voona 产品体验",p:"按功能设计、操作流程与交互体验走测，整理问题清单与优化建议，作为轻量玩法的落点参考。"},
+ {d:"2026.12.17",t:"XMind《互动剧研发》脑图初稿",p:"覆盖剧情题材、选项设计、分支与结局、玩法系统、AI 制作关注点、竞品拆解六个板块。"},
+ {d:"2026.12.18",t:"研究资料盘读盘",p:"从 NAS 六个目录提炼可照做的规律：选项的三种问法、两难要件、不按键的沉默与错过、节点成本算法。"},
+ {d:"2026.12.21",t:"三机 ＋ NAS 工作流",p:"建单、渲染守护、代理转码、审片页串成一条线，两次端到端实跑；流程图放进云文档画板供协作。"},
+ {d:"2026.12.22",t:"立项评审材料定稿",p:"PPT 重排到 17 页：竞品形态前置、四道关独立成页、内容体量按章节与结局重算、发行路径前移。"},
+ {d:"2026.12.22",t:"资料盘重构",p:"竞品素材归并至 04 目录（2,170 个文件），16 册脑图重做为 85 页多页结构，坏链从 3,572 降到 6。"},
+ {d:"2026.12.23",t:"乙游术语库与竞品补拆",p:"整理五层术语卡（五十余条）；补拆《黄昏中魔女如是说》的轮回、锁定与举证三层；B 站学习视频归档。"},
+ {d:"2026.12.24",t:"周报站上线",p:"把周报、会议结论、术语、竞品与资料做成一个可查的站点，供上级与团队同步。"}
+];
+function renderLog(){
+  $("#timeline").innerHTML = LOG.map(l=>`
+    <div class="tl reveal">
+      <div class="date">${l.d}</div>
+      <h4>${l.t}</h4>
+      <p>${l.p}</p>
+    </div>`).join("");
+  observeReveal();
+}
+
+/* ============ 资料库 ============ */
+const RES = [
+ {k:"视频 · B 站",n:"《黄昏中魔女如是说》全线通关测评",m:"BV1xMaP6KEpC　16:30　1080P 已归档"},
+ {k:"视频 · B 站",n:"《蝶之毒华之锁》乙女安利赏",m:"BV1Ea411D7J2　20:47　1080P 已归档"},
+ {k:"视频 · B 站",n:"乙游版短评（朱樱太太）",m:"BV1fx4y1t7LF　06:06　1080P 已归档"},
+ {k:"图文 · 小红书",n:"《蝶之毒》AI 二创组图",m:"6 张 1080×1440 原图，已归入学习素材"},
+ {k:"文档",n:"立项评审材料（17 页）",m:"锦书星河-立项评审-20261222.pptx　在线稿可编辑"},
+ {k:"文档",n:"体验问题报告",m:"07-锦书星河 / 08-体验报告　含 5 张证据截图"},
+ {k:"文档",n:"脑图体系说明",m:"06-文档 / 脑图体系说明.md　16 册 85 页的结构口径"},
+ {k:"图纸",n:"三机 ＋ NAS 生产线流程图",m:"云文档画板，编剧、主程、抽卡组可共同修改"}
+];
+function renderRes(){
+  $("#res").innerHTML = RES.map((r,i)=>`
+    <a class="rcard reveal" href="#" onclick="return false" style="transition-delay:${i*40}ms">
+      <div class="k">${r.k}</div>
+      <div class="n">${r.n}</div>
+      <div class="m">${r.m}</div>
+    </a>`).join("");
+  observeReveal();
+}
+
+/* ============ 交互 ============ */
+const io = new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+},{threshold:.12});
+function observeReveal(){ document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el)); }
+
+$("#prev").onclick = ()=>{ step(-1); };
+$("#next").onclick = ()=>{ step(1); };
+function step(dir){
+  const ws = weeksOfYear(curYear);
+  if(!ws.length) return;
+  let i = ws.indexOf(curIdx);
+  if(i<0) i = ws.length-1;
+  i = Math.min(ws.length-1, Math.max(0, i+dir));
+  curIdx = ws[i];
+  curMonth = +curIdx.start.slice(5,7);
+  renderAll();
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft") step(-1);
+  if(e.key==="ArrowRight") step(1);
+});
+$("#q").addEventListener("input",e=>{ kw = e.target.value.trim(); renderTerms(); });
+
+const navLinks = [...document.querySelectorAll(".nav a")];
+const secs = navLinks.map(a=>document.querySelector(a.getAttribute("href")));
+const navIO = new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    navLinks.forEach(a=>a.classList.toggle("on", a.getAttribute("href")==="#"+e.target.id));
+  });
+},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>s && navIO.observe(s));
+
+/* 初始化 */
+renderAll();
+renderTerms();
+renderComps();
+renderLog();
+renderRes();
+observeReveal();
+</script>
+</body>
+</html>
