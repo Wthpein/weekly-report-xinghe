@@ -275,6 +275,32 @@ html[data-theme="dark"] .tbar button.on{color:oklch(0.16 0.02 var(--hue))}
 .cfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;color:var(--tx-3);letter-spacing:.03em}
 .cbtns{display:flex;gap:7px}
 
+/* ============ 乙女调研 ============ */
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+.ctabs button{font-family:var(--sans);font-size:10.5px;color:var(--tx-2);background:var(--card-2);border:1px solid var(--line);
+  padding:4px 12px;border-radius:999px;cursor:pointer;transition:.24s}
+.ctabs button:hover{border-color:var(--primary-line);color:var(--tx)}
+.ctabs button.on{color:#fff;background:var(--primary);border-color:var(--primary);box-shadow:var(--shadow-sm)}
+html[data-theme="dark"] .ctabs button.on{color:oklch(0.16 0.02 var(--hue))}
+
+.otome-card{padding:24px 26px}
+.otome-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;margin-top:16px}
+.odim{padding:11px 0;border-top:1px solid var(--line)}
+.odim h4{margin:0;font-size:12px;font-weight:600;color:var(--tx);display:flex;align-items:center;gap:8px;letter-spacing:.02em}
+.odim h4 i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;flex:none}
+.odim p{margin:5px 0 0;font-size:11px;line-height:1.85;color:var(--tx-2)}
+.ocards{display:flex;flex-direction:column;gap:12px}
+.ocard{background:var(--card-2);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.ocard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--jade),transparent)}
+.ocard:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:var(--shadow-sm)}
+.ocard .oh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ocard .on2{font-size:13.5px;font-weight:600;color:var(--tx)}
+.ocard .otag{font-size:8.5px;letter-spacing:.08em;color:var(--jade);border:1px solid color-mix(in oklch,var(--jade) 30%, transparent);background:var(--jade-soft);padding:2px 7px;border-radius:5px}
+.ocard .osub{font-size:10px;color:var(--tx-3);margin-top:3px;letter-spacing:.03em}
+.ocard .orow{font-size:10.8px;line-height:1.8;color:var(--tx-2);margin-top:7px}
+.ocard .orow b{display:inline-block;min-width:26px;font-size:9px;letter-spacing:.08em;color:var(--jade);font-weight:600;margin-right:3px}
+
 /* ============ 记录 / 资料 ============ */
 .log-card,.lib-card{padding:24px 26px}
 .tl{margin-top:14px;overflow:visible;padding-right:8px}
@@ -330,6 +356,7 @@ footer b{color:var(--tx-2);font-weight:500}
   .stat b{font-size:20px}
   .wk{width:140px}
   .comp{width:264px}
+  .otome-grid{grid-template-columns:1fr;gap:16px}
   #footNote,.rep-foot .lfoot span{display:none}
   .rep-foot{gap:8px}
   .dlist{grid-template-columns:1fr;gap:0}
@@ -347,6 +374,7 @@ footer b{color:var(--tx-2);font-weight:500}
       <a href="#meeting">会议结论</a>
       <a href="#terms">术语库</a>
       <a href="#comp">竞品</a>
+      <a href="#otome">乙女调研</a>
       <a href="#log">项目记录</a>
       <a href="#library">资料库</a>
     </nav>
@@ -436,22 +464,44 @@ footer b{color:var(--tx-2);font-weight:500}
     </div>
   </section>
 
-  <!-- ===== 竞品 ===== -->
+  <!-- ===== 竞品（只记游戏） ===== -->
   <section id="comp" class="card comp-card reveal">
     <div class="sec-h">
       <div>
-        <span class="pill"><i></i>Benchmark · 5 家</span>
+        <span class="pill" id="compPill"><i></i>Benchmark</span>
         <h2>竞品拆解<span>优势 · 一问 · 取法</span></h2>
       </div>
-      <div class="sub">从「卖选择、卖推理、卖陪伴」三类归并</div>
+      <div class="sub">以互动影游为主，乙女游戏作对照</div>
     </div>
+    <div class="ctabs" id="ctabs"></div>
     <div class="cstrip" id="cstrip"></div>
     <div class="cfoot">
-      <span>左右滑动 · 共 5 家对标</span>
+      <span id="ccount">左右滑动</span>
       <div class="cbtns">
         <button class="navarrow" id="cprev" aria-label="上一组竞品">‹</button>
         <button class="navarrow" id="cnext" aria-label="下一组竞品">›</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== 乙女调研 ===== -->
+  <section id="otome" class="card otome-card reveal">
+    <div class="sec-h">
+      <div>
+        <span class="pill jade"><i></i>Otome Research</span>
+        <h2>乙女调研<span>人群 · 尺度 · 付费 · 节奏</span></h2>
+      </div>
+      <div class="sub">不是竞品，是拿来读懂圈内口味与口径的样本</div>
+    </div>
+
+    <div class="otome-grid">
+      <div class="odims" id="odims"></div>
+      <div class="ocards" id="ocards"></div>
+    </div>
+
+    <div class="cfoot" style="margin-top:14px">
+      <span id="ocount">已归档</span>
+      <span>黑暗向 / 日系乙女：先记可抄与风险，再谈能不能用</span>
     </div>
   </section>
 
@@ -578,32 +628,45 @@ const TERMS = [
  {c:"谷子线下",w:"抽赏",d:"抽奖式周边，玩法接近盲盒。"}
 ];
 
+/* 竞品只记游戏，以互动影游为主，乙女游戏作对照 */
 const COMPS = [
- {type:"BRANCH",name:"《盛世天下》媚娘篇 / 女帝篇",sub:"分支与回溯 · 国产互动剧",feat:true,
+ {type:"BRANCH",cat:"互动影游",name:"《盛世天下》媚娘篇 / 女帝篇",sub:"分支与回溯 · 国产互动影游",feat:true,
   adv:"分支真的改走向，回溯让“重来”成为玩法而不是读档；单周目信息量大。",
   ask:"这一步我敢不敢把关系压上去？",
   take:"固定线路 + 细节打磨，是会议定的最终形态；可配置版只作过渡。",
   more:"拆解重点在剧情结构、角色塑造、分支选择、隐藏条件与剧情回溯；选择密度各章均衡，判定要有可操作动作，不能只靠点击推进。"},
- {type:"SCHEME",name:"《琅琊榜》",sub:"权谋与伏笔 · 影视对标",
-  adv:"人物关系网与伏笔密度撑起长线追看，反转靠铺垫不靠巧合。",
-  ask:"这个人我该信到几分？",
-  take:"把关系网与伏笔表做成可查的设计资产，写作前先查伏笔状态。",
-  more:"关系、权谋、伏笔三块是主要借鉴点；分支要能改变人物处境，不只是替换一句文案。"},
- {type:"COMPANY",name:"《恋与深空》",sub:"陪伴与约会 · 头部乙游",
+ {type:"LIVE",cat:"互动影游",name:"《情感反诈模拟器》",sub:"现实题材 · 真人互动影游",
+  adv:"真人演出叠现实议题，把“选错”的代价摊在台面上，代入感先来自题材本身。",
+  ask:"这一步，我信还是不信？",
+  take:"现实题材的高代入可以借，但题材要贴我们自己的线；它的抉择密度与结局数量值得量一版。",
+  more:"已列入跑测：先记真人演出密度、选项与结局的连锁关系、社交传播点；细节拆解后续补。"},
+ {type:"COMPANY",cat:"乙女游戏",name:"《恋与深空》",sub:"陪伴与约会 · 头部乙游",
   adv:"3D 角色与约会玩法把陪伴感做到位，周边（含透卡）是成熟变现链。",
   ask:"今天我想和谁待一会儿？",
   take:"约会玩法继续深挖；透卡、家具收集、家装换装并入 Voona 做轻量验证。",
-  more:"会议定的对标对象。技术侧由张总评估「虚幻＋AI」做 3D 建模的难度与成本。"},
- {type:"DARK",name:"《黄昏中魔女如是说》",sub:"轮回与举证 · dark otome",
+  more:"会议定的对标对象。技术侧由张总评估「虚幻＋AI」做 3D 建模的难度与成本。"}
+];
+
+/* 乙女调研：不是竞品，是读懂圈内口味与口径的样本 */
+const OTOME = [
+ {name:"《黄昏中魔女如是说》",tag:"可抄",sub:"轮回与举证 · dark otome",
   adv:"把回档写成世界观规则、线路锁定成单线累积、选择换成限时调查加举证审判。",
   ask:"这一庭，我要把罪推给谁？",
   take:"审判 / 举证可做成玩法模块，比换装更贴剧情、比纯分支更有操作感。",
-  more:"可抄：回档作为规则、分支是同一段人生的累积、女主自己扛事。别抄：真相线恋爱量不足、前两条线甜度失衡、移植技术债。黑暗题材要配明确的内容边界说明。"},
- {type:"MATERIAL",name:"《蝶之毒华之锁》",sub:"黑暗题材 · 仅作素材",
+  risk:"别照抄：真相线恋爱量不足、前两条线甜度失衡、移植留技术债；黑暗题材要配明确的内容边界说明。"},
+ {name:"《蝶之毒华之锁》",tag:"仅素材",sub:"黑暗题材 · 日系乙女",
   adv:"同人二创活跃，黑暗向设定在圈内辨识度高。",
   ask:"这段关系越界了吗？",
   take:"目前只做素材归档与观感记录，未进入结构拆解。",
-  more:"已归档：B 站安利赏视频（1080P）与小红书 AI 二创图 6 张，作为美术与氛围参考。"}
+  risk:"已归档 B 站安利赏视频（1080P）与小红书 AI 二创图 6 张，只作美术与氛围参考。"}
+];
+
+/* 调研口径：看这四块，就能判断一个乙女样本值不值得跟 */
+const OTOME_DIMS = [
+ {k:"人设标签",v:"外层气质负责第一眼抓人，内核情绪负责留住人；狼塑、阴湿、禁欲系这类标签要能一句话说清。"},
+ {k:"关系尺度",v:"双洁 / 非洁先定口径。它是筛选条件，直接决定口碑，不只是审美偏好。"},
+ {k:"付费与谷子",v:"抽卡、事件卡是主力，透卡与家具收集是长尾；谷子要提前算进产能与成本。"},
+ {k:"内容节奏",v:"约会与主线交替给糖，分支要有可操作动作，不能只靠点击推进。"}
 ];
 
 const LOG = [
@@ -749,7 +812,8 @@ function renderStats(){
     {n:WEEKS.length, u:"已归档周次"},
     {n:daysBetween(JOIN_DATE, TODAY.iso)+1, u:"入职天数"},
     {n:TERMS.length, u:"乙游术语"},
-    {n:COMPS.length, u:"竞品拆解"}
+    {n:COMPS.length, u:"竞品拆解"},
+    {n:OTOME.length, u:"乙女样本"}
   ];
   $("#stats").innerHTML = items.map(it=>`<div class="stat"><b>${it.n}</b><u>${it.u}</u></div>`).join("");
 }
@@ -802,8 +866,16 @@ $("#texpand").onclick = ()=>{
   $("#texpand").textContent = box.classList.contains("expanded") ? "收起" : "展开全部 " + TERMS.length + " 条";
 };
 
+const CTABS = ["全部","互动影游","乙女游戏"];
+let curComp = "全部";
+
 function renderComps(){
-  $("#cstrip").innerHTML = COMPS.map(c=>`
+  $("#ctabs").innerHTML = CTABS.map(c=>`<button class="${curComp===c?"on":""}" data-c="${c}">${c}</button>`).join("");
+  $("#ctabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ curComp=b.dataset.c; renderComps(); });
+  const list = COMPS.filter(c=>curComp==="全部"||c.cat===curComp);
+  $("#compPill").innerHTML = `<i></i>Benchmark · ${COMPS.length} 款`;
+  $("#ccount").textContent = `左右滑动 · 共 ${list.length} 款`;
+  $("#cstrip").innerHTML = list.map(c=>`
     <div class="comp ${c.feat?"feat":""}">
       <span class="pill"><i></i>${c.type}</span>
       <div class="name">${c.name}</div>
@@ -818,6 +890,21 @@ function renderComps(){
     const btn = el.querySelector(".tg");
     btn.onclick = (e)=>{ e.stopPropagation(); el.classList.toggle("open"); btn.textContent = el.classList.contains("open")?"收起":"展开拆解"; };
   });
+}
+
+function renderOtome(){
+  $("#odims").innerHTML = OTOME_DIMS.map(d=>`
+    <div class="odim"><h4><i></i>${d.k}</h4><p>${d.v}</p></div>`).join("");
+  $("#ocards").innerHTML = OTOME.map(o=>`
+    <div class="ocard">
+      <div class="oh"><span class="on2">${o.name}</span><span class="otag">${o.tag}</span></div>
+      <div class="osub">${o.sub}</div>
+      <div class="orow"><b>亮点</b>${o.adv}</div>
+      <div class="orow"><b>一问</b>${o.ask}</div>
+      <div class="orow"><b>取法</b>${o.take}</div>
+      <div class="orow"><b>风险</b>${o.risk}</div>
+    </div>`).join("");
+  $("#ocount").textContent = `已归档 ${OTOME.length} 部 · 继续扩充`;
 }
 
 function renderLog(){
@@ -909,6 +996,7 @@ renderMeet();
 renderAll();
 renderTerms();
 renderComps();
+renderOtome();
 renderLog();
 renderRes();
 initHero();
