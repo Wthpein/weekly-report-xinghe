@@ -185,6 +185,11 @@ html[data-theme="dark"] .wk .flag{color:oklch(0.16 0.02 var(--hue))}
 .pt:hover{transform:translateY(-2px)}
 .nx{margin-top:15px;display:flex;gap:9px;align-items:baseline;font-size:12px;color:var(--tx-2)}
 .nx b{flex:none;font-size:9px;letter-spacing:.12em;color:var(--gold);border:1px solid color-mix(in oklch,var(--gold) 45%, transparent);background:var(--gold-soft);padding:3px 7px;border-radius:5px;font-weight:500}
+/* 本周明细：两列编号清单 */
+.dlist{margin-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.drow{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.85;color:var(--tx-2);animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+.drow .dn{flex:none;font-family:var(--serif);font-size:11px;color:var(--primary);letter-spacing:.08em;padding-top:1px;font-variant-numeric:tabular-nums}
+.drow b{color:var(--tx);font-weight:600}
 .blank{padding:24px 0;color:var(--tx-3);font-size:12.5px}
 .blank b{display:block;color:var(--tx);font-size:14.5px;font-weight:500;margin-bottom:5px}
 .rep-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;font-size:10.5px;color:var(--tx-3)}
@@ -327,6 +332,8 @@ footer b{color:var(--tx-2);font-weight:500}
   .comp{width:264px}
   #footNote,.rep-foot .lfoot span{display:none}
   .rep-foot{gap:8px}
+  .dlist{grid-template-columns:1fr;gap:0}
+  .dt-in{grid-template-columns:1fr;gap:14px}
 }
 </style>
 </head>
@@ -494,11 +501,25 @@ const ARCHIVE_START = "2026-12-14";
 
 const WEEKS = [
   {no:1,start:"2026-12-14",end:"2026-12-18",stage:"入职 · 打底",
-   summary:"入职首周：交材料、过培训；体验 Voona 并交问题清单；用 XMind 搭起研发脑图初稿，拆《盛世天下》两篇与《琅琊榜》的选择、分支与伏笔。",
-   points:["入职材料与培训","Voona 体验反馈","脑图初稿 6 板块","竞品首轮拆解","资料盘摸底"],
-   next:"把拆解结论落成立项材料，同时把资料盘理出可用结构。"},
+   summary:"入职首周先把项目摸清：理顺互动剧项目并完善脑图，搭通 Unity 环境、列出工作流与所需工具，同时试做工作流网页版；业余时间开打《盛世天下》，通关后出拆解；在家用 H3 出了两支短片向宣传片，先把基调找出来。",
+   items:[
+     "业余时间体验《盛世天下》，计划通关后出拆解总结（玩法、节奏、付费）",
+     "完善思维导图，把互动剧项目的结构、模块与待验证点做了一遍整理",
+     "搭起互动剧工作流与所需工具清单，Unity 环境已跑通，并开始尝试把工作流做成网页版",
+     "家里电脑用 H3 出了两支短片向互动剧宣传片，用于找感觉、定基调，可按需发出一起看"
+   ],
+   points:["项目梳理 + 脑图","Unity 环境跑通","工作流与工具清单","工作流网页版试做","《盛世天下》体验","H3 两支宣传片"],
+   next:"把脑图结论与宣传片基调带进立项讨论，继续补约会玩法与分支线路。"},
   {no:2,start:"2026-12-21",end:"2026-12-25",stage:"立项 · 定方向",
    summary:"立项 PPT 由 19 页重排到 17 页，竞品形态与发行路径前置；demo《锦书星河》出到 v0.1.0（第 10 个包），序章至第一章跑通；资料盘归并、16 册脑图重做 85 页；项目会定「互动剧＋乙游」方向。",
+   items:[
+     "立项 PPT 从 19 页重排到 17 页，竞品形态与发行路径前置",
+     "demo《锦书星河》迭代到 v0.1.0（第 10 个包），序章至第一章跑通，分支与存档逻辑走通",
+     "资料盘归并 2,170 个文件，16 册脑图重做为 85 页，目录结构定稿",
+     "12.22 项目会定「互动剧＋乙游」方向，六条结论落成执行口径",
+     "术语卡补拆谷子与线下玩法，把「透卡」「xx 塑」这类热词补进库",
+     "周报站上线，按入职周次归档，方便每周对齐进度"
+   ],
    points:["PPT 17 页","demo v0.1.0","竞品 2,170 文件归并","脑图 85 页","项目会定方向","术语卡补拆"],
    next:"按会议口径补约会玩法研究，把章节与分支线路设计落成文档。"}
 ];
@@ -715,6 +736,7 @@ function renderDetail(){
     </div>
     <div class="dt-r">
       <div class="sum">${w.summary}</div>
+      ${w.items?`<div class="dlist">${w.items.map((it,i)=>`<div class="drow"><span class="dn">${pad(i+1)}</span><span>${it}</span></div>`).join("")}</div>`:""}
       <div class="points">${w.points.map(p=>`<span class="pt">${p}</span>`).join("")}</div>
       <div class="nx"><b>下周</b><span>${w.next}</span></div>
     </div>
