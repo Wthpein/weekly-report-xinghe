@@ -189,7 +189,7 @@ html[data-theme="dark"] .wk .flag{color:oklch(0.16 0.02 var(--hue))}
 .dlist{margin-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
 .drow{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.85;color:var(--tx-2);animation:in .5s cubic-bezier(.2,.8,.2,1) both}
 .drow .dn{flex:none;font-family:var(--serif);font-size:11px;color:var(--primary);letter-spacing:.08em;padding-top:1px;font-variant-numeric:tabular-nums}
-.drow b{color:var(--tx);font-weight:600}
+.drow b{color:var(--tx);font-weight:600;margin-right:5px}
 .blank{padding:24px 0;color:var(--tx-3);font-size:12.5px}
 .blank b{display:block;color:var(--tx);font-size:14.5px;font-weight:500;margin-bottom:5px}
 .rep-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;font-size:10.5px;color:var(--tx-3)}
@@ -610,26 +610,26 @@ const ARCHIVE_START = "2026-12-14";
 
 const WEEKS = [
   {no:1,start:"2026-12-14",end:"2026-12-18",stage:"入职 · 打底",
-   summary:"入职首周先把项目摸清：理顺互动剧项目并完善脑图，搭通 Unity 环境、列出工作流与所需工具，同时试做工作流网页版；业余时间开打《盛世天下》，通关后出拆解；在家用 H3 出了两支短片向宣传片，先把基调找出来。",
+   summary:"入职首周先摸家底：脑图重理了一遍，Unity 环境搭通，工作流和工具清单列了出来；业余开打《盛世天下》，家里电脑用 H3 试了两支基调片。",
    items:[
-     "业余时间体验《盛世天下》，计划通关后出拆解总结（玩法、节奏、付费）",
-     "完善思维导图，把互动剧项目的结构、模块与待验证点做了一遍整理",
-     "搭起互动剧工作流与所需工具清单，Unity 环境已跑通，并开始尝试把工作流做成网页版",
-     "家里电脑用 H3 出了两支短片向互动剧宣传片，用于找感觉、定基调，可按需发出一起看"
+     "项目梳理：脑图重做一版，模块和待验证的点分开记",
+     "工作流：工具清单列出来，Unity 环境跑通，网页版试了一版",
+     "竞品体验：业余开打《盛世天下》，边玩边记分支和节奏，通关后出总结",
+     "基调片：家里电脑用 H3 出了两支宣传短片，试画面和氛围，需要可以发您看"
    ],
-   points:["项目梳理 + 脑图","Unity 环境跑通","工作流与工具清单","工作流网页版试做","《盛世天下》体验","H3 两支宣传片"],
-   next:"把脑图结论与宣传片基调带进立项讨论，继续补约会玩法与分支线路。"},
+   points:["脑图重做","Unity 环境","工具清单","网页版试做","竞品体验","基调片"],
+   next:"把脑图结论和宣传片基调带进立项讨论，继续补约会玩法与分支线路。"},
   {no:2,start:"2026-12-21",end:"2026-12-25",stage:"立项 · 定方向",
-   summary:"立项 PPT 由 19 页重排到 17 页，竞品形态与发行路径前置；demo《锦书星河》出到 v0.1.0（第 10 个包），序章至第一章跑通；资料盘归并、16 册脑图重做 85 页；项目会定「互动剧＋乙游」方向。",
+   summary:"本周主线是立项：PPT 收到 17 页，demo 出到 v0.1.0、序章到第一章跑通，12.22 项目会定下「互动剧＋乙游」，资料盘同步归并完。",
    items:[
-     "立项 PPT 从 19 页重排到 17 页，竞品形态与发行路径前置",
-     "demo《锦书星河》迭代到 v0.1.0（第 10 个包），序章至第一章跑通，分支与存档逻辑走通",
-     "资料盘归并 2,170 个文件，16 册脑图重做为 85 页，目录结构定稿",
-     "12.22 项目会定「互动剧＋乙游」方向，六条结论落成执行口径",
-     "术语卡补拆谷子与线下玩法，把「透卡」「xx 塑」这类热词补进库",
-     "周报站上线，按入职周次归档，方便每周对齐进度"
+     "立项 PPT：19 页收到 17 页，竞品形态和发行路径提到前面",
+     "demo：走到 v0.1.0（第 10 个包），序章到第一章跑通，分支和存档能用",
+     "资料盘：2,170 个文件归并，16 册脑图压到 85 页，目录定稿",
+     "项目会：12.22 定「互动剧＋乙游」，六条结论落到执行",
+     "术语卡：补进「谷子」「透卡」这类周边和线下卖法",
+     "周报站：上线，按入职周次归档，每周对齐进度用"
    ],
-   points:["PPT 17 页","demo v0.1.0","竞品 2,170 文件归并","脑图 85 页","项目会定方向","术语卡补拆"],
+   points:["PPT 17 页","demo v0.1.0","资料盘归并","脑图 85 页","项目会定方向","术语卡补充"],
    next:"按会议口径补约会玩法研究，把章节与分支线路设计落成文档。"}
 ];
 
@@ -891,7 +891,7 @@ function renderDetail(){
     </div>
     <div class="dt-r">
       <div class="sum">${w.summary}</div>
-      ${w.items?`<div class="dlist">${w.items.map((it,i)=>`<div class="drow"><span class="dn">${pad(i+1)}</span><span>${it}</span></div>`).join("")}</div>`:""}
+      ${w.items?`<div class="dlist">${w.items.map((it,i)=>{const k=it.indexOf("：");return `<div class="drow" style="animation-delay:${i*70}ms"><span class="dn">${pad(i+1)}</span><span>${k>0?`<b>${it.slice(0,k)}</b>${it.slice(k+1)}`:it}</span></div>`;}).join("")}</div>`:""}
       <div class="points">${w.points.map(p=>`<span class="pt">${p}</span>`).join("")}</div>
       <div class="nx"><b>下周</b><span>${w.next}</span></div>
     </div>
