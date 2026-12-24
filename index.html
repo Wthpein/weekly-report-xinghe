@@ -479,7 +479,17 @@ footer b{color:var(--tx-2);font-weight:500}
 
 <script>
 /* ================= 数据 ================= */
-const TODAY = {year:"2026",no:52};
+/* 按 ISO 8601 算「今天属于哪一年的第几周」：周一为一周起点，含 1 月 4 日的那周是第 1 周 */
+function isoOf(d){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return { year: String(t.getUTCFullYear()), no: Math.ceil(((t - y0) / 86400000 + 1) / 7) };
+}
+const TODAY = isoOf(new Date());
+/* 该年有几周：12 月 28 日所在的周次就是这一年最后一周（52 或 53） */
+const lastWeekOf = (y)=> isoOf(new Date(+y, 11, 28)).no;
 const ARCHIVE_START = "2026-12-14";
 
 const WEEKS = [
@@ -659,7 +669,9 @@ function renderMonths(){
 /* 最新一周在左：周次降序 */
 function visibleNos(){
   const arr=[];
-  for(let no=52;no>=1;no--) arr.push(no);
+  /* 未来周不列出：本年只排到「今天所在周」，往年排到该年最后一周（52 或 53） */
+  const top = (curYear === TODAY.year) ? TODAY.no : lastWeekOf(curYear);
+  for(let no=top;no>=1;no--) arr.push(no);
   return arr.filter(no=>{
     if(curMonth==="all") return true;
     return +startOf(curYear,no).slice(5,7) === curMonth;
